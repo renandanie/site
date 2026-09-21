@@ -479,9 +479,21 @@ function Index() {
               Soluções de Inteligência e{" "}
               <span className="italic text-[oklch(0.7_0.2_25)]">Atendimento Comercial</span>
             </h2>
-            <div className="mx-auto mt-6 max-w-2xl rounded-xl border border-primary/10 bg-primary/[0.04] px-6 py-4">
-              <p className="text-sm leading-relaxed text-ink md:text-base">
-                Uma solução que nasceu da necessidade real de nossos clientes: eliminar as falhas de atendimento comercial e reduzir os altos custos de contratação interna, maximizando os resultados de conversão.
+            <div
+              className="mx-auto mt-8 max-w-2xl rounded-3xl border border-ink/20 p-8 text-center md:p-10"
+              style={{ background: "var(--gradient-page)" }}
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/80">
+                Uma solução para seus principais desafios:
+              </p>
+              <p className="mt-4 font-serif text-2xl font-bold leading-tight text-[oklch(0.7_0.2_25)] md:text-3xl">
+                ELIMINAR falhas de atendimento comercial
+              </p>
+              <p className="mt-2 font-serif text-2xl font-bold leading-tight text-[oklch(0.7_0.2_25)] md:text-3xl">
+                E REDUZIR altos custos de contratação interna
+              </p>
+              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-ink/80">
+                ...Maximizado seus resultados de conversão.
               </p>
             </div>
           </div>
