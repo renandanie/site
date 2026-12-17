@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, ArrowUpRight, ArrowRight, MessageCircle, Award, Target, BarChart3, Sparkles, TrendingUp, Zap, Briefcase, FileSignature, CreditCard, MessageSquare, Users, Presentation, Play, BarChart2 } from "lucide-react";
+import { Check, ArrowUpRight, ArrowRight, MessageCircle, Award, Target, Sparkles, TrendingUp, FileSignature, Play, BarChart2 } from "lucide-react";
 import logo from "@/assets/logo.png";
 import renan from "@/assets/renan.jpg";
 
@@ -151,50 +151,33 @@ function Index() {
               <span className="italic text-primary">escalar</span>.
             </h2>
             <p className="text-muted-foreground md:text-base">
-              Soluções integradas — da estratégia ao último ajuste no anúncio.
+              Soluções integradas — da estratégia à conversão.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
-              { icon: Target, title: "Meta Ads", desc: "Campanhas de aquisição e remarketing no Facebook e Instagram com criativos que convertem e estrutura de conta otimizada para escala.", tags: ["Advantage+", "Catálogo", "Lead Ads"] },
-              { icon: BarChart3, title: "Google Ads", desc: "Search, Performance Max, YouTube e Display orquestrados para capturar demanda quente e gerar pipeline qualificado.", tags: ["Search", "PMax", "YouTube"] },
-              { icon: Sparkles, title: "Social Media", desc: "Gestão estratégica de redes sociais com calendário editorial, posicionamento de marca e conteúdo planejado para gerar autoridade e conexão real com a audiência.", tags: ["Estratégia", "Conteúdo", "Engajamento"] },
-              { icon: TrendingUp, title: "Estratégia de Escala", desc: "Diagnóstico, planejamento de mídia e roadmap de crescimento com metas claras de CAC, ROAS e LTV para os próximos 90 dias.", tags: ["CAC", "LTV", "Funil"] },
-              { icon: Zap, title: "Criativos de Performance", desc: "Direção e produção de criativos baseados em dados, com testes contínuos para reduzir CPA e aumentar CTR consistentemente.", tags: ["UGC", "Hooks", "A/B"] },
-              { icon: Briefcase, title: "Consultoria Comercial", desc: "Estratégias de vendas, estruturação de funil comercial e atuação como closer para transformar leads qualificados em receita previsível.", tags: ["Funil de Vendas", "Closer", "Comercial"], highlight: true, cta: { label: "Ver novas soluções", href: "#solucoes-contingencia" } },
-            ].map(({ icon: Icon, title, desc, tags, highlight, cta }) => (
+              { icon: Target, title: "Tráfego Pago & Aquisição", desc: "Gestão estruturada no Meta Ads e Google Ads (Search, Local e Remarketing) com controle estratégico de verba e público para atrair leads qualificados sem desperdício.", tags: ["Meta Ads", "Google Ads", "Controle Manual"] },
+              { icon: Sparkles, title: "Criativos & Autoridade", desc: "Direcionamento estratégico de criativos de performance e gestão de redes sociais focada em posicionamento, engajamento e construção de autoridade.", tags: ["Social Media", "Criativos", "Autoridade"] },
+              { icon: TrendingUp, title: "Estratégia & Escala", desc: "Diagnóstico de funil, roadmap de crescimento e acompanhamento próximo de métricas reais de receita (CAC, ROAS e LTV) integradas ao seu comercial.", tags: ["CAC & ROAS", "LTV", "Escala"] },
+            ].map(({ icon: Icon, title, desc, tags }) => (
               <div
                 key={title}
-                className={`group rounded-3xl border p-7 backdrop-blur transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-[0_25px_60px_-15px_oklch(0.62_0.18_250/0.35)] ${highlight ? "border-primary/40 bg-white/90 hover:border-primary/60" : "border-border/70 bg-white/75 hover:border-primary/40"}`}
+                className="group flex h-full flex-col rounded-3xl border border-border/70 bg-white/75 p-8 backdrop-blur transition-all duration-300 hover:-translate-y-2 hover:border-primary/40 hover:bg-white hover:shadow-[0_25px_60px_-15px_oklch(0.62_0.18_250/0.35)]"
                 style={{ boxShadow: "var(--shadow-soft)" }}
               >
-                {highlight && (
-                  <span className="mb-4 inline-flex items-center rounded-full border border-primary/30 bg-primary/5 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
-                    Novas Soluções
-                  </span>
-                )}
                 <span className="grid h-11 w-11 place-items-center rounded-full border border-border/70 bg-white transition-all duration-300 group-hover:scale-110 group-hover:border-primary/50">
                   <Icon className="h-5 w-5 text-primary transition-transform duration-300 group-hover:rotate-6" />
                 </span>
                 <h3 className="mt-6 font-serif text-2xl text-ink">{title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-auto flex flex-wrap gap-2 pt-5">
                   {tags.map((t) => (
                     <span key={t} className="rounded-full border border-border/70 bg-white/70 px-3 py-1 text-xs text-ink/70">
                       {t}
                     </span>
                   ))}
                 </div>
-                {cta && (
-                  <a
-                    href={cta.href}
-                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03]"
-                    style={{ background: "var(--gradient-cta)", boxShadow: "var(--shadow-glow)" }}
-                  >
-                    {cta.label} <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                )}
               </div>
             ))}
           </div>
@@ -388,7 +371,7 @@ function Index() {
               do seu projeto
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-muted-foreground md:text-lg">
-              Um caminho claro, do contrato à primeira veiculação — sem fricção, com método.
+              Um processo direto ao ponto: do diagnóstico estratégico à sua operação gerando resultados com método.
             </p>
           </div>
 
@@ -398,13 +381,10 @@ function Index() {
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { icon: FileSignature, title: "Assinatura do contrato", desc: "Formalizamos a parceria de forma simples e 100% digital." },
-                { icon: CreditCard, title: "Pagamento confirmado", desc: "Liberação imediata para o início da operação." },
-                { icon: MessageSquare, title: "Grupo no WhatsApp", desc: "Canal direto criado e reunião de boas-vindas agendada." },
-                { icon: Users, title: "Boas-vindas & briefing", desc: "Captação completa das informações estratégicas do seu negócio." },
-                { icon: Presentation, title: "Debriefing em 10 dias", desc: "Apresentação do plano de ação personalizado para sua marca." },
-                { icon: Play, title: "Campanhas no ar", desc: "Primeiros anúncios ativos nas plataformas escolhidas." },
-                { icon: BarChart2, title: "Acompanhamento contínuo", desc: "Comunicação semanal e relatório mensal de resultados." },
+                { icon: FileSignature, title: "Alinhamento & Briefing", desc: "Formalização simples e coleta das informações estratégicas do seu negócio no grupo de atendimento." },
+                { icon: Target, title: "Diagnóstico & Plano de Ação", desc: "Mapeamento do funil, definição de públicos, criativos e metas claras antes de subir os anúncios." },
+                { icon: Play, title: "Setup & Campanhas no Ar", desc: "Configuração de contas, rastreamento e ativação dos anúncios nas plataformas escolhidas." },
+                { icon: BarChart2, title: "Otimização & Escala", desc: "Acompanhamento semanal, ajustes finos de verba e relatório mensal focado em resultados reais." },
               ].map(({ icon: Icon, title, desc }, i) => (
                 <div
                   key={title}
@@ -424,45 +404,34 @@ function Index() {
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p>
                 </div>
               ))}
-
-              {/* CTA card occupying the 8th cell */}
-              <div
-                className="relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 text-white"
-                style={{ background: "linear-gradient(135deg, oklch(0.22 0.04 260), oklch(0.32 0.08 270))", boxShadow: "var(--shadow-card)" }}
-              >
-                <div>
-                  <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] backdrop-blur">
-                    Vamos começar
-                  </span>
-                  <h3 className="mt-5 font-serif text-2xl leading-snug">
-                    Pronto para dar o <span className="italic">start</span>?
-                  </h3>
-                  <p className="mt-2 text-sm text-white/70">
-                    Em poucos dias sua operação estará rodando com método.
-                  </p>
-                </div>
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink transition-transform hover:scale-[1.03]"
-                >
-                  <MessageCircle className="h-4 w-4" /> Iniciar meu projeto
-                </a>
-              </div>
             </div>
           </div>
 
-          <div className="mt-12 flex justify-center lg:hidden">
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
-              style={{ background: "linear-gradient(135deg, #25D366, #128C7E)", boxShadow: "0 15px 40px -10px rgba(37,211,102,0.5)" }}
-            >
-              <MessageCircle className="h-4 w-4" /> Iniciar meu projeto
-            </a>
+          <div
+            className="relative mt-8 overflow-hidden rounded-3xl p-8 text-white md:p-10"
+            style={{ background: "linear-gradient(135deg, oklch(0.22 0.04 260), oklch(0.32 0.08 270))", boxShadow: "var(--shadow-card)" }}
+          >
+            <div className="relative flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
+              <div>
+                <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] backdrop-blur">
+                  Vamos começar
+                </span>
+                <h3 className="mt-4 font-serif text-3xl leading-tight md:text-4xl">
+                  Pronto para dar o <span className="italic">start</span>?
+                </h3>
+                <p className="mt-3 text-sm text-white/70 md:text-base">
+                  Em poucos dias sua operação estará rodando com método.
+                </p>
+              </div>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.03]"
+              >
+                <MessageCircle className="h-4 w-4" /> Iniciar meu projeto
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -494,7 +463,7 @@ function Index() {
         </div>
       </section>
 
-      {/* MÓDULOS DE SUPORTE COMERCIAL E ATENDIMENTO */}
+      {/* SOLUÇÕES DE INTELIGÊNCIA E ATENDIMENTO COMERCIAL */}
       <section id="solucoes-contingencia" className="px-6 py-20 scroll-mt-32">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
@@ -505,31 +474,31 @@ function Index() {
             </h2>
             <div className="mx-auto mt-6 max-w-2xl rounded-xl border border-primary/10 bg-primary/[0.04] px-6 py-4">
               <p className="text-sm leading-relaxed text-ink md:text-base">
-                Uma solução que nasceu da necessidade real de nossos clientes: eliminar as falhas de atendimento comercial e reduzir os altos custos de contratação interna, maximizando os resultados de conversão.
+                Uma solução que nasceu da necessidade real dos nossos clientes de eliminar os gargalos de atendimento comercial e reduzir os altos custos de contratação interna, maximizando os resultados de conversão.
               </p>
             </div>
           </div>
 
-          <div className="mt-14 grid gap-6 md:grid-cols-2 items-stretch">
+          <div className="mt-14 grid items-stretch gap-6 md:grid-cols-2">
             {/* Card 1 — CRM */}
             <div
-              className="flex flex-col rounded-3xl border border-border/70 bg-white/75 backdrop-blur p-10 md:p-12"
+              className="flex flex-col rounded-3xl border border-border/70 bg-white/75 p-10 backdrop-blur md:p-12"
               style={{ boxShadow: "var(--shadow-soft)" }}
             >
               <div className="flex-1">
-                <h3 className="font-serif text-2xl text-ink">Implementação de CRM</h3>
-                <p className="mt-2 text-sm font-medium tracking-[0.15em] text-primary uppercase">
-                  Estruturação e Organização de Processos
+                <h3 className="font-serif text-2xl text-ink">CRM & Automação com IA</h3>
+                <p className="mt-2 text-sm font-medium uppercase tracking-[0.15em] text-primary">
+                  Inteligência e Organização de Processos
                 </p>
                 <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                  Centralização e acompanhamento estratégico da sua base de leads. Desenhamos o funil de vendas ideal para que sua equipe gerencie cada oportunidade gerada pelas campanhas de mídia com precisão.
+                  Centralização estratégica da sua base de leads com fluxos de automação e inteligência artificial no atendimento. Organizamos o funil, a triagem inicial e o follow-up para que nenhum lead seja esquecido.
                 </p>
 
                 <div className="mt-8">
-                  <p className="text-xs font-semibold tracking-[0.15em] text-muted-foreground uppercase">Preço</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">Preço</p>
                   <p className="mt-1 font-serif text-3xl text-ink">Valor sob consulta</p>
                   <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                    O investimento varia conforme o número de usuários na plataforma. <span className="font-semibold text-ink/80">Serviço independente da operação de closer, mas que pode ser integrado para garantir uma solução completa.</span>
+                    O investimento varia conforme o escopo das automações e usuários. Serviço independente ou integrado à operação de closer.
                   </p>
                 </div>
               </div>
@@ -538,43 +507,43 @@ function Index() {
                 href={WHATSAPP_CRM}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
+                className="mt-8 inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2 text-center text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
                 style={{ background: "var(--gradient-cta)", boxShadow: "var(--shadow-glow)" }}
               >
-                CRM Estruturado <ArrowRight className="h-3.5 w-3.5" />
+                Quero Estruturar Meu CRM <ArrowRight className="h-3.5 w-3.5" />
               </a>
 
-              <div className="mt-5 rounded-lg border border-ink/10 bg-ink/[0.03] px-4 py-3 text-center">
+              <div className="mt-5 flex min-h-[88px] items-center justify-center rounded-lg border border-ink/10 bg-ink/[0.03] px-4 py-3 text-center">
                 <p className="text-[11px] leading-relaxed text-ink">
-                  <span className="font-semibold">Por que ter um CRM configurado?</span> Porque tráfego pago sem processo é desperdício de dinheiro. O CRM garante que nenhum lead seja esquecido, organizando seu comercial para transformar cliques em clientes de forma automática.
+                  <span className="font-semibold">Por que ter CRM + IA?</span> Porque tráfego pago sem processo é desperdício de verba. A automação agiliza o primeiro atendimento e garante acompanhamento contínuo de cada oportunidade.
                 </p>
               </div>
             </div>
 
             {/* Card 2 — Closer */}
             <div
-              className="flex flex-col rounded-3xl border border-border/70 bg-white/75 backdrop-blur p-10 md:p-12"
+              className="flex flex-col rounded-3xl border border-border/70 bg-white/75 p-10 backdrop-blur md:p-12"
               style={{ boxShadow: "var(--shadow-soft)" }}
             >
               <div className="flex-1">
                 <h3 className="font-serif text-2xl text-ink">Operação de Closer Comercial</h3>
-                <p className="mt-2 text-sm font-medium tracking-[0.15em] text-primary uppercase">
+                <p className="mt-2 text-sm font-medium uppercase tracking-[0.15em] text-primary">
                   Atendimento Comercial Personalizado
                 </p>
                 <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                  Solução desenhada para empresas com alta demanda de leads que enfrentam dificuldades no fluxo de atendimento ou custos elevados de contratação interna. Um profissional qualificado assume sua operação em horário comercial.
+                  Solução desenhada para empresas com alta demanda de leads que enfrentam gargalos no atendimento ou altos custos de contratação interna. Um profissional qualificado assume sua operação em horário comercial.
                 </p>
 
                 <div className="mt-8">
-                  <p className="text-xs font-semibold tracking-[0.15em] text-muted-foreground uppercase">Preço</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">Preço</p>
                   <ul className="mt-3 space-y-2 text-sm text-ink/90">
                     <li className="flex items-baseline gap-2">
                       <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                      <span><span className="font-serif text-xl text-ink">R$ 1.299,00</span>/mês <span className="text-muted-foreground">(nos 2 primeiros meses)</span></span>
+                      <span><span className="font-serif text-xl text-ink">R$ 1.397</span>/mês <span className="text-muted-foreground">(nos 2 primeiros meses)</span></span>
                     </li>
                     <li className="flex items-baseline gap-2">
                       <span className="h-1.5 w-1.5 rounded-full bg-primary/40" />
-                      <span><span className="font-serif text-xl text-ink">R$ 1.499,00</span>/mês <span className="text-muted-foreground">(a partir do 3º mês)</span></span>
+                      <span><span className="font-serif text-xl text-ink">R$ 1.597</span>/mês <span className="text-muted-foreground">(a partir do 3º mês)</span></span>
                     </li>
                   </ul>
                 </div>
@@ -584,13 +553,13 @@ function Index() {
                 href={WHATSAPP_CLOSER}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex w-full items-center justify-center text-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
+                className="mt-8 inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2 text-center text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
                 style={{ background: "var(--gradient-cta)", boxShadow: "var(--shadow-glow)" }}
               >
-                Comercial Personalizado
+                Quero Closer Dedicado <ArrowRight className="h-3.5 w-3.5" />
               </a>
 
-              <div className="mt-5 rounded-lg border border-ink/10 bg-ink/[0.03] px-4 py-3 text-center">
+              <div className="mt-5 flex min-h-[88px] items-center justify-center rounded-lg border border-ink/10 bg-ink/[0.03] px-4 py-3 text-center">
                 <p className="text-[11px] leading-relaxed text-ink">
                   <span className="font-semibold">Operação validada em:</span> Clínicas médicas e de estética, estúdios de pilates, consultórios de psicologia, escritórios de advocacia, arquitetura e prestadores de serviços.
                 </p>
