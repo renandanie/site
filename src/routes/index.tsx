@@ -42,21 +42,21 @@ type Plan = {
 const PLANS: Plan[] = [
   {
     name: "Bronze",
-    tagline: "COMEÇAR COM MÉTODO",
-    price: "R$ 698",
+    tagline: "Tração & Validação",
+    price: "R$ 897",
     includedCount: 4,
     featureOverrides: { 0: "Gestão de anúncio no Meta ou Google" },
   },
   {
     name: "Prata",
-    tagline: "ESCALAR COM PREVISIBILIDADE",
-    price: "R$ 998",
+    tagline: "Escala & Performance",
+    price: "R$ 1.297",
     includedCount: 5,
     highlight: true,
     featureOverrides: { 0: "Gestão de anúncio no Meta ou Google", 3: "Suporte via WhatsApp (Prioridade)" },
   },
-  { name: "Ouro", tagline: "OPERAÇÃO COMPLETA", price: "R$ 1.618", includedCount: 6, highlightAds: true },
-  { name: "Diamante", tagline: "CONSULTORIA PREMIUM", prefix: "a partir de", price: "R$ 2.998", includedCount: 8, highlightAds: true },
+  { name: "Ouro", tagline: "Assessoria Full-Funnel", price: "R$ 1.897", includedCount: 6, highlightAds: true },
+  { name: "Diamante", tagline: "Alta Performance", price: "R$ 3.287", includedCount: 8, highlightAds: true },
 ];
 
 function Header() {
@@ -298,6 +298,30 @@ function Index() {
           <p className="mt-12 text-center text-sm font-medium text-muted-foreground">
             Todos os planos incluem reunião estratégica gratuita na contratação.
           </p>
+
+          <div className="relative mt-10 overflow-hidden rounded-3xl border border-border/70 p-8 md:p-10" style={{ background: "linear-gradient(135deg, oklch(0.22 0.04 260), oklch(0.32 0.08 270))", boxShadow: "var(--shadow-card)" }}>
+            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-30 blur-3xl" style={{ background: "radial-gradient(closest-side, oklch(0.7 0.2 25 / 0.7), transparent)" }} />
+            <div className="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-3xl">
+                <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold tracking-[0.12em] text-white backdrop-blur">
+                  De R$ 1.499 a R$ 1.799/mês (ou modelo híbrido sob diagnóstico)
+                </span>
+                <h3 className="mt-4 font-serif text-3xl leading-tight text-white md:text-4xl">Operação Comercial Dedicada (Closer)</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/75 md:text-base">
+                  Serviço independente ou complementar ao tráfego pago: assumo o atendimento comercial estratégico dos seus leads qualificados para aumentar sua taxa de agendamento e fechamento. Metodologia validada em clínicas médicas e de estética.
+                </p>
+              </div>
+              <a
+                href={WHATSAPP_CLOSER}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.03]"
+                style={{ boxShadow: "var(--shadow-glow)" }}
+              >
+                Solicitar Diagnóstico Estratégico <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
